@@ -8,10 +8,7 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nur-packages = {
-      url = "github:Omochice/nur-packages";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nur-packages.url = "github:Omochice/nur-packages";
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     mini-test = {
       url = "github:echasnovski/mini.test";
@@ -40,7 +37,6 @@
         pkgs = import nixpkgs {
           inherit system;
           overlays = [
-            nur-packages.overlays.default
             neovim-nightly-overlay.overlays.default
           ];
         };
@@ -146,7 +142,7 @@
             pkgs.zizmor
           ];
           coverage = [
-            pkgs.octocov
+            nur-packages.packages.${system}.octocov
           ];
           neovim = [
             pkgs.neovim
