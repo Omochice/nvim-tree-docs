@@ -145,6 +145,9 @@
             pkgs.ghalint
             pkgs.zizmor
           ];
+          coverage = [
+            pkgs.octocov
+          ];
           neovim = [
             pkgs.neovim
           ];
