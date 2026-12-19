@@ -37,7 +37,6 @@
         pkgs = import nixpkgs {
           inherit system;
           overlays = [
-            nur-packages.overlays.default
             neovim-nightly-overlay.overlays.default
           ];
         };
